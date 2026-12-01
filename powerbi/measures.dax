@@ -1,0 +1,51 @@
+// Global Electronics Retailer: DAX measures (Sales table)
+
+measure Revenue = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[Unit Price USD] ) )
+
+measure Cost = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[Unit Cost USD] ) )
+
+measure 'Gross Profit' = [Revenue] - [Cost]
+
+measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+
+measure Orders = DISTINCTCOUNT ( Sales[Order Number] )
+
+measure 'Items per Order' = DIVIDE ( SUM ( Sales[Quantity] ), [Orders] )
+
+measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+
+measure 'Share of Revenue' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
+
+measure 'Revenue LY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+measure 'Revenue vs LY %' = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+
+measure 'Fall Since May 2020' =
+    VAR Rev2020 = CALCULATE ( [Revenue], DATESBETWEEN ( 'Date'[Date], DATE ( 2020, 5, 1 ), DATE ( 2020, 12, 31 ) ) )
+    VAR Rev2019 = CALCULATE ( [Revenue], DATESBETWEEN ( 'Date'[Date], DATE ( 2019, 5, 1 ), DATE ( 2019, 12, 31 ) ) )
+    RETURN DIVIDE ( Rev2019 - Rev2020, Rev2019 )
+
+measure 'Online Revenue' = CALCULATE ( [Revenue], Stores[Channel] = "Online" )
+
+measure 'Online Share' = DIVIDE ( [Online Revenue], [Revenue] )
+
+measure 'Peak Month Revenue' = VAR PeakValue = MAXX ( ALLSELECTED ( 'Date'[Month Start] ), [Revenue] ) RETURN IF ( NOT ISBLANK ( [Revenue] ) && [Revenue] = PeakValue, [Revenue] )
+
+measure 'Revenue Local Currency' =
+    SUMX (
+    Sales,
+    Sales[Quantity] * RELATED ( Products[Unit Price USD] )
+    * LOOKUPVALUE ( 'Exchange Rates'[Exchange], 'Exchange Rates'[Date], Sales[Order Date], 'Exchange Rates'[Currency], Sales[Currency Code] )
+    )
+
+measure 'Avg Delivery Days' =
+    AVERAGEX (
+    FILTER ( VALUES ( Sales[Order Number] ), NOT ISBLANK ( CALCULATE ( MAX ( Sales[Delivery Days] ) ) ) ),
+    CALCULATE ( MAX ( Sales[Delivery Days] ) )
+    )
+
+measure 'Customers Buying' = DISTINCTCOUNT ( Sales[CustomerKey] )
+
+measure 'Share of Customers' = DIVIDE ( [Customers Buying], CALCULATE ( [Customers Buying], ALLSELECTED ( Customers ) ) )
+
+measure 'Customers Never Ordered' = COUNTROWS ( FILTER ( Customers, Customers[Order Count] = 0 ) )

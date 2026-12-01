@@ -1,0 +1,19 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	discourageImplicitMeasures
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+	annotation PBI_QueryOrder = ["DataFolder","Sales","Products","Customers","Stores","Exchange Rates","Date"]
+
+ref table Sales
+ref table Products
+ref table Customers
+ref table Stores
+ref table 'Exchange Rates'
+ref table Date

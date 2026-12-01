@@ -1,0 +1,1356 @@
+{
+ "pages": [
+  {
+   "id": "salesperformance000001",
+   "name": "Sales performance",
+   "background": "bg_p1.png",
+   "items": [
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 8,
+     "w": 1520,
+     "h": 48,
+     "z": 1000,
+     "fill": "#FFFFFF",
+     "transparency": 30.0,
+     "paragraphs": [
+      [
+       {
+        "text": " ",
+        "size": 6.0,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "image",
+     "x": 52,
+     "y": 12,
+     "w": 40,
+     "h": 40,
+     "z": 2000,
+     "image": "icon_dataset.png"
+    },
+    {
+     "type": "textbox",
+     "x": 100,
+     "y": 12,
+     "w": 1130,
+     "h": 40,
+     "z": 3000,
+     "paragraphs": [
+      [
+       {
+        "text": "Global Electronics Retailer",
+        "size": 17.0,
+        "bold": true,
+        "color": "#1B1530"
+       },
+       {
+        "text": "     Sales data, January 2016 to February 2021     Sales performance",
+        "size": 12.0,
+        "bold": false,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 1250,
+     "y": 11,
+     "w": 300,
+     "h": 44,
+     "z": 4000,
+     "paragraphs": [
+      [
+       {
+        "text": "Prepared by ",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       },
+       {
+        "text": "Charity Umoh",
+        "size": 9.5,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ],
+      [
+       {
+        "text": "Business Analyst, Business Intelligence",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 54,
+     "w": 1520,
+     "h": 44,
+     "z": 5000,
+     "paragraphs": [
+      [
+       {
+        "text": "Revenue fell 69% from May to December 2020",
+        "size": 21.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 96,
+     "w": 1520,
+     "h": 58,
+     "z": 6000,
+     "paragraphs": [
+      [
+       {
+        "text": "Revenue rose from $6.9m in 2016 to $18.3m in 2019. The first two months of 2020 were 6% ahead of the prior year, but the trend reversed in May. From May to December, revenue fell 69% year on year, with store sales down 70% and online sales down 67%. Online accounted for a larger share of 2020 revenue because store sales fell more sharply.",
+        "size": 12.5,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "cardVisual",
+     "x": 40,
+     "y": 156,
+     "w": 1520,
+     "h": 108,
+     "z": 7000,
+     "kpis": [
+      {
+       "label": "Revenue",
+       "value": "$55.8m",
+       "icon": "revenue",
+       "note": ""
+      },
+      {
+       "label": "Gross profit",
+       "value": "$32.7m",
+       "icon": "profit",
+       "note": ""
+      },
+      {
+       "label": "Orders",
+       "value": "26,326",
+       "icon": "orders",
+       "note": ""
+      },
+      {
+       "label": "Buyers",
+       "value": "11,887",
+       "icon": "customers",
+       "note": ""
+      },
+      {
+       "label": "Online share",
+       "value": "20.5%",
+       "icon": "online",
+       "note": "Share of revenue"
+      },
+      {
+       "label": "Sales decline",
+       "value": "\u221269%",
+       "icon": "fall",
+       "note": "May to Dec 2020 vs 2019"
+      }
+     ]
+    },
+    {
+     "type": "lineChart",
+     "x": 40,
+     "y": 278,
+     "w": 1010,
+     "h": 280,
+     "z": 8000,
+     "title": "The sales decline became clear in May 2020",
+     "subtitle": "Revenue by month, January 2016 to February 2021. The dot marks the peak month, December 2019 at $2.5m",
+     "chart": {
+      "kind": "line",
+      "labels": [
+       "2016",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "2017",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "2018",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "2019",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "2020",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "2021",
+       ""
+      ],
+      "series": [
+       {
+        "name": "Revenue",
+        "values": [
+         649919,
+         891098,
+         338407,
+         110592,
+         595986,
+         518585,
+         454960,
+         547513,
+         567421,
+         623960,
+         649949,
+         998403,
+         670115,
+         750526,
+         331249,
+         58580,
+         616259,
+         631731,
+         511787,
+         593379,
+         686375,
+         628521,
+         655723,
+         1287177,
+         917075,
+         1344343,
+         434951,
+         70628,
+         1073266,
+         973975,
+         964149,
+         1026846,
+         1181765,
+         1241730,
+         1478027,
+         2082206,
+         1940900,
+         2102863,
+         845925,
+         149893,
+         1594446,
+         1404861,
+         1408715,
+         1500785,
+         1547871,
+         1575169,
+         1715660,
+         2477296,
+         2068951,
+         2227380,
+         674991,
+         217642,
+         878027,
+         763883,
+         512805,
+         416647,
+         380432,
+         245648,
+         256701,
+         651526,
+         513022,
+         526267
+        ]
+       }
+      ],
+      "peak": {
+       "index": 47,
+       "label": "$2.5M"
+      },
+      "fmt": "money_m",
+      "max": 3000000,
+      "step": 1000000
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 566,
+     "w": 1010,
+     "h": 92,
+     "z": 9000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "March and April had stretches without orders in prior years as well. From May, revenue fell sharply against the same months in 2019. By October, monthly revenue was down 84% to $246k.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredColumnChart",
+     "x": 1066,
+     "y": 278,
+     "w": 494,
+     "h": 280,
+     "z": 10000,
+     "title": "Revenue reached $18.3m in 2019, then nearly halved in 2020",
+     "subtitle": "Revenue by full year",
+     "chart": {
+      "kind": "col",
+      "labels": [
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020"
+      ],
+      "series": [
+       {
+        "name": "Revenue",
+        "values": [
+         6946794,
+         7421422,
+         12788961,
+         18264382,
+         9294632
+        ]
+       }
+      ],
+      "highlight": "2019",
+      "fmt": "money_m",
+      "step": 5000000
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 1066,
+     "y": 566,
+     "w": 494,
+     "h": 92,
+     "z": 11000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Revenue grew 72% in 2018 and 43% in 2019 before falling 49% to $9.3m in 2020. The yearly view ends in 2020 because 2021 records stop on 20 February.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredColumnChart",
+     "x": 40,
+     "y": 672,
+     "w": 752,
+     "h": 218,
+     "z": 12000,
+     "title": "Both channels lost about two thirds of revenue from May to December",
+     "subtitle": "Revenue for the same months of 2019 and 2020",
+     "chart": {
+      "kind": "col",
+      "labels": [
+       "January to February",
+       "March to April",
+       "May to December"
+      ],
+      "series": [
+       {
+        "name": "2019",
+        "values": [
+         4043762,
+         995818,
+         13224803
+        ]
+       },
+       {
+        "name": "2020",
+        "values": [
+         4296331,
+         892633,
+         4105669
+        ]
+       }
+      ],
+      "fmt": "money_m",
+      "legend": true,
+      "step": 5000000
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 898,
+     "w": 752,
+     "h": 84,
+     "z": 13000,
+     "fill": "#FBE3DA",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Revenue for those eight months fell from $13.2m in 2019 to $4.1m in 2020. Stores were down 70% and online was down 67%.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredColumnChart",
+     "x": 808,
+     "y": 672,
+     "w": 752,
+     "h": 218,
+     "z": 14000,
+     "title": "Online took a larger share of sales even as its revenue fell",
+     "subtitle": "Online share of revenue by year (2021 covers January and February)",
+     "chart": {
+      "kind": "col",
+      "labels": [
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021"
+      ],
+      "series": [
+       {
+        "name": "Online Share",
+        "values": [
+         0.1683,
+         0.1871,
+         0.2019,
+         0.214,
+         0.2227,
+         0.275
+        ]
+       }
+      ],
+      "highlight": "2021",
+      "fmt": "pct0",
+      "step": 0.1
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 808,
+     "y": 898,
+     "w": 752,
+     "h": 84,
+     "z": 15000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Online rose from 16.8% of revenue in 2016 to 22.3% in 2020. In 2020, online revenue fell 47% and store revenue fell 50%.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marketsproducts0000002",
+   "name": "Markets, products and customers",
+   "background": "bg_p2.png",
+   "items": [
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 8,
+     "w": 1520,
+     "h": 48,
+     "z": 1000,
+     "fill": "#FFFFFF",
+     "transparency": 30.0,
+     "paragraphs": [
+      [
+       {
+        "text": " ",
+        "size": 6.0,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "image",
+     "x": 52,
+     "y": 12,
+     "w": 40,
+     "h": 40,
+     "z": 2000,
+     "image": "icon_dataset.png"
+    },
+    {
+     "type": "textbox",
+     "x": 100,
+     "y": 12,
+     "w": 1130,
+     "h": 40,
+     "z": 3000,
+     "paragraphs": [
+      [
+       {
+        "text": "Global Electronics Retailer",
+        "size": 17.0,
+        "bold": true,
+        "color": "#1B1530"
+       },
+       {
+        "text": "     Sales data, January 2016 to February 2021     Markets, products and customers",
+        "size": 12.0,
+        "bold": false,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 1250,
+     "y": 11,
+     "w": 300,
+     "h": 44,
+     "z": 4000,
+     "paragraphs": [
+      [
+       {
+        "text": "Prepared by ",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       },
+       {
+        "text": "Charity Umoh",
+        "size": 9.5,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ],
+      [
+       {
+        "text": "Business Analyst, Business Intelligence",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 54,
+     "w": 1520,
+     "h": 44,
+     "z": 5000,
+     "paragraphs": [
+      [
+       {
+        "text": "US stores and online accounted for 63% of revenue",
+        "size": 21.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 96,
+     "w": 1520,
+     "h": 58,
+     "z": 6000,
+     "paragraphs": [
+      [
+       {
+        "text": "US stores and the online shop generated $35.2m of the retailer's $55.8m in revenue. Computers were the largest category, with desktops alone bringing in $9.9m. Customers who placed three or more orders accounted for 56% of revenue, making repeat purchasing an important part of the sales recovery.",
+        "size": 12.5,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredBarChart",
+     "x": 40,
+     "y": 150,
+     "w": 500,
+     "h": 700,
+     "z": 7000,
+     "title": "US stores were the largest source of revenue",
+     "subtitle": "Revenue by store country, with the online store as its own market",
+     "chart": {
+      "kind": "bar",
+      "labels": [
+       "United States",
+       "Online",
+       "United Kingdom",
+       "Germany",
+       "Canada",
+       "Australia",
+       "Italy",
+       "Netherlands",
+       "France"
+      ],
+      "series": [
+       {
+        "name": "Revenue",
+        "values": [
+         23764426,
+         11404325,
+         5749770,
+         4246279,
+         3611562,
+         2099141,
+         2059087,
+         1591344,
+         1229546
+        ]
+       }
+      ],
+      "highlight": "United States",
+      "fmt": "money_m"
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 858,
+     "w": 500,
+     "h": 124,
+     "z": 8000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "US stores accounted for 43% of total revenue. Online generated $11.4m, and UK stores generated $5.7m. Revenue fell across all markets in 2020, with declines ranging from 33% in France to 59% in Germany.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredBarChart",
+     "x": 556,
+     "y": 150,
+     "w": 494,
+     "h": 312,
+     "z": 9000,
+     "title": "Computers brought in 35% of revenue",
+     "subtitle": "Revenue by category",
+     "chart": {
+      "kind": "bar",
+      "labels": [
+       "Computers",
+       "Home Appliances",
+       "Cameras and camcorders",
+       "Cell phones",
+       "TV and Video",
+       "Audio",
+       "Music, Movies and Audio Books",
+       "Games and Toys"
+      ],
+      "series": [
+       {
+        "name": "Revenue",
+        "values": [
+         19301595,
+         10795479,
+         6520168,
+         6183791,
+         5928983,
+         3169628,
+         3131006,
+         724829
+        ]
+       }
+      ],
+      "highlight": "Computers",
+      "fmt": "money_m"
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 556,
+     "y": 468,
+     "w": 494,
+     "h": 112,
+     "z": 10000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Desktops alone generated $9.9m, or 18% of total revenue. Gross margins ranged from 55% to 61%, so review sales volume and gross profit together when setting recovery priorities.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredBarChart",
+     "x": 1066,
+     "y": 150,
+     "w": 494,
+     "h": 312,
+     "z": 11000,
+     "title": "Nearly half of revenue came from orders placed in currencies other than US dollars",
+     "subtitle": "Share of revenue by order currency",
+     "chart": {
+      "kind": "bar",
+      "labels": [
+       "USD",
+       "EUR",
+       "GBP",
+       "CAD",
+       "AUD"
+      ],
+      "series": [
+       {
+        "name": "Share of Revenue",
+        "values": [
+         0.5358,
+         0.2039,
+         0.1271,
+         0.0847,
+         0.0486
+        ]
+       }
+      ],
+      "highlight": "USD",
+      "fmt": "pct1"
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 1066,
+     "y": 468,
+     "w": 494,
+     "h": 104,
+     "z": 12000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Euros accounted for 20% of revenue, British pounds 13%, Canadian dollars 8% and Australian dollars 5%.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "clusteredBarChart",
+     "x": 556,
+     "y": 586,
+     "w": 494,
+     "h": 310,
+     "z": 13000,
+     "title": "One third of buyers generated more than half of revenue",
+     "subtitle": "Share of customers and of revenue, by number of orders",
+     "chart": {
+      "kind": "bar",
+      "labels": [
+       "One order",
+       "Two orders",
+       "Three or more"
+      ],
+      "series": [
+       {
+        "name": "Share of Customers",
+        "values": [
+         0.3882,
+         0.2869,
+         0.3249
+        ]
+       },
+       {
+        "name": "Share of Revenue",
+        "values": [
+         0.1761,
+         0.2621,
+         0.5617
+        ]
+       }
+      ],
+      "fmt": "pct1",
+      "legend": true
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 556,
+     "y": 902,
+     "w": 494,
+     "h": 80,
+     "z": 14000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "The 3,862 customers with three or more orders spent $31.3m. Another 4,615 ordered just once.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "lineChart",
+     "x": 1066,
+     "y": 578,
+     "w": 494,
+     "h": 290,
+     "z": 15000,
+     "title": "Average online delivery time fell from 7.2 to 4.0 days",
+     "subtitle": "Average days from order to delivery, online orders",
+     "chart": {
+      "kind": "line",
+      "labels": [
+       "2016",
+       "2017",
+       "2018",
+       "2019",
+       "2020",
+       "2021"
+      ],
+      "series": [
+       {
+        "name": "Avg Delivery Days",
+        "values": [
+         7.2,
+         5.2,
+         4.4,
+         4.1,
+         4.0,
+         3.8
+        ]
+       }
+      ],
+      "fmt": "num1",
+      "labelsOn": true,
+      "step": 2,
+      "max": 8
+     }
+    },
+    {
+     "type": "textbox",
+     "x": 1066,
+     "y": 874,
+     "w": 494,
+     "h": 108,
+     "z": 16000,
+     "fill": "#FFFFFF",
+     "transparency": 55.0,
+     "paragraphs": [
+      [
+       {
+        "text": "The average reached 4.1 days in 2019 and 4.0 days in 2020. The measure covers online orders with a recorded delivery date.",
+        "size": 12.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "findingsactions0000003",
+   "name": "Findings and actions",
+   "background": "bg_p3.png",
+   "items": [
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 8,
+     "w": 1520,
+     "h": 48,
+     "z": 1000,
+     "fill": "#FFFFFF",
+     "transparency": 30.0,
+     "paragraphs": [
+      [
+       {
+        "text": " ",
+        "size": 6.0,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "image",
+     "x": 52,
+     "y": 12,
+     "w": 40,
+     "h": 40,
+     "z": 2000,
+     "image": "icon_dataset.png"
+    },
+    {
+     "type": "textbox",
+     "x": 100,
+     "y": 12,
+     "w": 1130,
+     "h": 40,
+     "z": 3000,
+     "paragraphs": [
+      [
+       {
+        "text": "Global Electronics Retailer",
+        "size": 17.0,
+        "bold": true,
+        "color": "#1B1530"
+       },
+       {
+        "text": "     Sales data, January 2016 to February 2021     Findings and proposed actions",
+        "size": 12.0,
+        "bold": false,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 1250,
+     "y": 11,
+     "w": 300,
+     "h": 44,
+     "z": 4000,
+     "paragraphs": [
+      [
+       {
+        "text": "Prepared by ",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       },
+       {
+        "text": "Charity Umoh",
+        "size": 9.5,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ],
+      [
+       {
+        "text": "Business Analyst, Business Intelligence",
+        "size": 9.5,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 54,
+     "w": 1520,
+     "h": 44,
+     "z": 5000,
+     "paragraphs": [
+      [
+       {
+        "text": "Start the sales recovery with US stores, online and repeat buyers",
+        "size": 21.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 104,
+     "w": 560,
+     "h": 36,
+     "z": 6000,
+     "paragraphs": [
+      [
+       {
+        "text": "Finding",
+        "size": 16.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 104,
+     "w": 940,
+     "h": 36,
+     "z": 7000,
+     "paragraphs": [
+      [
+       {
+        "text": "Proposed action",
+        "size": 16.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 142,
+     "w": 560,
+     "h": 68,
+     "z": 8000,
+     "fill": "#FBE3DA",
+     "transparency": 15.0,
+     "paragraphs": [
+      [
+       {
+        "text": "US stores were the largest source of revenue, and the decline affected every market.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 142,
+     "w": 940,
+     "h": 68,
+     "z": 9000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Start with US stores. Break down the decline by category, order volume and average order value, then set monthly recovery targets based on the largest gaps.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 216,
+     "w": 560,
+     "h": 68,
+     "z": 10000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Online held up slightly better than stores, and delivery averaged four days.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 216,
+     "w": 940,
+     "h": 68,
+     "z": 11000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Track online revenue and orders alongside delivery time. Use revenue and order growth to judge recovery, with online share showing how the channel mix is changing.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 290,
+     "w": 560,
+     "h": 68,
+     "z": 12000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Customers with three or more orders generated 56% of revenue.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 290,
+     "w": 940,
+     "h": 68,
+     "z": 13000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Test a reorder or loyalty offer with a defined customer group. Track repeat orders and gross profit after the cost of the offer.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 364,
+     "w": 560,
+     "h": 68,
+     "z": 14000,
+     "fill": "#FBE3DA",
+     "transparency": 15.0,
+     "paragraphs": [
+      [
+       {
+        "text": "3,379 customer profiles had no recorded order.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 364,
+     "w": 940,
+     "h": 68,
+     "z": 15000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Confirm which profiles represent reachable prospects, then test a first purchase offer and measure conversion.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 438,
+     "w": 560,
+     "h": 68,
+     "z": 16000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "March and April repeatedly had days without recorded orders.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 620,
+     "y": 438,
+     "w": 940,
+     "h": 68,
+     "z": 17000,
+     "fill": "#FFFFFF",
+     "transparency": 35.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Check store opening calendars and order records before using those months to set seasonal targets.",
+        "size": 13.0,
+        "bold": true,
+        "color": "#3A3452"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 526,
+     "w": 1010,
+     "h": 220,
+     "z": 18000,
+     "fill": "#FFFFFF",
+     "transparency": 30.0,
+     "paragraphs": [
+      [
+       {
+        "text": "How I built it",
+        "size": 19.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ],
+      [
+       {
+        "text": "I used Power Query to prepare the sales, customer, product, store and exchange rate files for Power BI. I built 19 DAX measures covering revenue, gross margin, year on year comparisons, online share and delivery time. I recalculated the reported figures in Python and reconciled them to the SQL results.",
+        "size": 15.0,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "textbox",
+     "x": 40,
+     "y": 760,
+     "w": 1010,
+     "h": 232,
+     "z": 19000,
+     "fill": "#FBE3DA",
+     "transparency": 20.0,
+     "paragraphs": [
+      [
+       {
+        "text": "Reporting notes",
+        "size": 19.0,
+        "bold": true,
+        "color": "#1B1530"
+       }
+      ],
+      [
+       {
+        "text": "Revenue and gross profit use US dollar list prices and unit costs. Discounts are unavailable. Delivery time covers online orders with recorded delivery dates. The sales records run through 20 February 2021.",
+        "size": 15.0,
+        "bold": false,
+        "color": "#1B1530"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "image",
+     "x": 1066,
+     "y": 526,
+     "w": 494,
+     "h": 466,
+     "z": 20000,
+     "fill": "#FFFFFF",
+     "transparency": 10.0,
+     "image": "model_retail.png",
+     "title": "Data model"
+    }
+   ]
+  }
+ ]
+}

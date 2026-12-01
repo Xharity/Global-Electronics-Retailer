@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Global-Electronics-Retailer\data\raw\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8aac403d-0390-4eb6-a3b2-628888c583ba
+
+	annotation PBI_ResultType = Text

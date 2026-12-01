@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "RetailGlass.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "RetailGlass.json",
+          "path": "RetailGlass.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_p1.png",
+          "path": "bg_p1.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p2.png",
+          "path": "bg_p2.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p3.png",
+          "path": "bg_p3.png",
+          "type": "Image"
+        },
+        {
+          "name": "model_retail.png",
+          "path": "model_retail.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_revenue.png",
+          "path": "icon_revenue.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_profit.png",
+          "path": "icon_profit.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_orders.png",
+          "path": "icon_orders.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_customers.png",
+          "path": "icon_customers.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_online.png",
+          "path": "icon_online.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_fall.png",
+          "path": "icon_fall.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_dataset.png",
+          "path": "icon_dataset.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

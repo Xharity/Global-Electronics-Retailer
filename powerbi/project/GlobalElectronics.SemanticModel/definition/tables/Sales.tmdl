@@ -1,0 +1,215 @@
+table Sales
+	lineageTag: d76c3b71-9dcd-43db-a284-dd296d460236
+
+	measure Revenue = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[Unit Price USD] ) )
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: a361bcdd-70dd-42df-a29f-d807ea3c11c7
+
+	measure Cost = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[Unit Cost USD] ) )
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: f5ee12fc-d548-4910-b516-f859ff93067d
+
+	measure 'Gross Profit' = [Revenue] - [Cost]
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: ab29e7a4-564a-46c6-86d1-e1ab47b5c8a2
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: b1a9b11f-653f-4305-8cd5-e6b45f73964e
+
+	measure Orders = DISTINCTCOUNT ( Sales[Order Number] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3e388aaa-384d-4c28-bbcc-77f91cd4f26f
+
+	measure 'Items per Order' = DIVIDE ( SUM ( Sales[Quantity] ), [Orders] )
+		formatString: 0.0
+		displayFolder: Sales
+		lineageTag: 78724c09-714d-4eed-b6ca-0230fbaca105
+
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: 38b26032-8ad7-4803-a5ca-b0851da39da2
+
+	measure 'Share of Revenue' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: e73bd9f9-4864-41d1-b911-f40576ae435d
+
+	measure 'Revenue LY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 053d6484-0142-4b05-87be-c86622ee433b
+
+	measure 'Revenue vs LY %' = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+		formatString: 0%
+		displayFolder: Time
+		lineageTag: 3a9a8932-e284-43da-81a6-9c9a895f1acb
+
+	measure 'Fall Since May 2020' =
+			VAR Rev2020 = CALCULATE ( [Revenue], DATESBETWEEN ( 'Date'[Date], DATE ( 2020, 5, 1 ), DATE ( 2020, 12, 31 ) ) )
+			VAR Rev2019 = CALCULATE ( [Revenue], DATESBETWEEN ( 'Date'[Date], DATE ( 2019, 5, 1 ), DATE ( 2019, 12, 31 ) ) )
+			RETURN DIVIDE ( Rev2019 - Rev2020, Rev2019 )
+		formatString: −0%
+		displayFolder: Time
+		lineageTag: d4a70a1d-2b92-4e4e-815c-3a7b31e05214
+
+	measure 'Online Revenue' = CALCULATE ( [Revenue], Stores[Channel] = "Online" )
+		formatString: \$#,0
+		displayFolder: Channel
+		lineageTag: 6d3f7c23-66b4-4a0a-bf39-af56cf9ad3f9
+
+	measure 'Online Share' = DIVIDE ( [Online Revenue], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Channel
+		lineageTag: b189fa2d-5e3b-491f-a7d9-397d94d5828f
+
+	measure 'Peak Month Revenue' = VAR PeakValue = MAXX ( ALLSELECTED ( 'Date'[Month Start] ), [Revenue] ) RETURN IF ( NOT ISBLANK ( [Revenue] ) && [Revenue] = PeakValue, [Revenue] )
+		formatString: $#,0
+		displayFolder: Revenue
+		lineageTag: 46449750-0dbe-4094-82af-3f2ad27f7d2c
+
+	measure 'Revenue Local Currency' =
+			SUMX (
+			    Sales,
+			    Sales[Quantity] * RELATED ( Products[Unit Price USD] )
+			        * LOOKUPVALUE ( 'Exchange Rates'[Exchange], 'Exchange Rates'[Date], Sales[Order Date], 'Exchange Rates'[Currency], Sales[Currency Code] )
+			)
+		formatString: #,0
+		displayFolder: Channel
+		lineageTag: e469fb6c-2cc9-4214-95e5-590e139afe74
+
+	measure 'Avg Delivery Days' =
+			AVERAGEX (
+			    FILTER ( VALUES ( Sales[Order Number] ), NOT ISBLANK ( CALCULATE ( MAX ( Sales[Delivery Days] ) ) ) ),
+			    CALCULATE ( MAX ( Sales[Delivery Days] ) )
+			)
+		formatString: 0.0
+		displayFolder: Channel
+		lineageTag: 385550d4-b2a4-48cf-b375-950595c88c68
+
+	measure 'Customers Buying' = DISTINCTCOUNT ( Sales[CustomerKey] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: f64f8dfd-a142-47ac-a33c-11f6943b8c46
+
+	measure 'Share of Customers' = DIVIDE ( [Customers Buying], CALCULATE ( [Customers Buying], ALLSELECTED ( Customers ) ) )
+		formatString: 0%
+		displayFolder: Customers
+		lineageTag: c6e3c7e4-65a8-4c2b-add2-a93dee7dcd59
+
+	measure 'Customers Never Ordered' = COUNTROWS ( FILTER ( Customers, Customers[Order Count] = 0 ) )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: a19e452b-2d69-453c-af99-63a844e0a4ed
+
+	column 'Order Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a137fd0f-dbb9-44cc-a77a-0668d61a36ff
+		summarizeBy: none
+		sourceColumn: Order Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: e0f579c5-3f51-4bea-86d6-8fe18b4ad08b
+		summarizeBy: none
+		sourceColumn: Line Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7187d50a-f93f-4ff9-88df-974aa290b5a2
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 50180001-1051-478f-9307-6741794a5b02
+		summarizeBy: none
+		sourceColumn: Delivery Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 13ac7021-799b-4dc3-8bcc-33f7451b15e1
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2a2894a3-294a-49fd-a34a-6de5e9ca6d5d
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1a92f40c-be48-41ff-8d97-8f4ad45d6c7f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4b4fcd09-8c3f-4bd3-b760-9f2aac7d2eae
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Code'
+		dataType: string
+		lineageTag: ae2d7a87-d39a-4877-88da-cb130d0e462b
+		summarizeBy: none
+		sourceColumn: Currency Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a3560ce-3315-423a-9d36-24ca779f57ab
+		summarizeBy: average
+		sourceColumn: Delivery Days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Order Number", Int64.Type}, {"Line Item", Int64.Type}, {"CustomerKey", Int64.Type}, {"StoreKey", Int64.Type}, {"ProductKey", Int64.Type}, {"Quantity", Int64.Type}, {"Currency Code", type text}}),
+				    Dates = Table.TransformColumnTypes(Typed, {{"Order Date", type date}, {"Delivery Date", type date}}, "en-US"),
+				    DeliveryDays = Table.AddColumn(Dates, "Delivery Days", each if [Delivery Date] = null then null else Duration.Days([Delivery Date] - [Order Date]), Int64.Type)
+				in
+				    DeliveryDays
+
+	annotation PBI_ResultType = Table

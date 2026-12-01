@@ -1,0 +1,112 @@
+{
+  "name": "RetailGlass.json",
+  "dataColors": [
+    "#4B3A9C",
+    "#B3A8EE",
+    "#D9542F",
+    "#8576D6",
+    "#98D6C8",
+    "#3A3452"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1530",
+  "tableAccent": "#4B3A9C",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#1B1530",
+      "fontSize": 10
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1530",
+      "fontSize": 13
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B1530",
+      "fontSize": 24
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 68
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "radius": 16,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#4B3A9C"
+              }
+            },
+            "transparency": 85,
+            "position": "Outer",
+            "preset": "Custom",
+            "shadowBlur": 18,
+            "shadowDistance": 4,
+            "angle": 90
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 8,
+            "left": 14,
+            "right": 14
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#C9C1F2"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#1B1530"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#1B1530"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

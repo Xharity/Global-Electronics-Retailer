@@ -1,0 +1,40 @@
+table 'Exchange Rates'
+	lineageTag: 7b3a4ea4-83b0-4194-a901-fb9e2aece474
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5ea1ec29-03af-4816-b189-fff934ffc591
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 33447156-0fba-46eb-a98f-f56046e76625
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exchange
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 4d82c2f3-140f-4eeb-920c-71be68977758
+		summarizeBy: none
+		sourceColumn: Exchange
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Exchange Rates' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Exchange_Rates.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Currency", type text}, {"Exchange", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

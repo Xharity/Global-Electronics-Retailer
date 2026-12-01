@@ -1,0 +1,19 @@
+relationship c725a392-77b4-430f-8c7b-3a07ab81e19c
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship 73294485-481e-463e-bea1-95f5f95aed1a
+	fromColumn: Sales.CustomerKey
+	toColumn: Customers.CustomerKey
+
+relationship 4aad202e-db5c-4b69-b601-3dd966bd3aba
+	fromColumn: Sales.StoreKey
+	toColumn: Stores.StoreKey
+
+relationship e1fdc8b7-aa0e-42be-b4e4-77ab6e0983d6
+	fromColumn: Sales.ProductKey
+	toColumn: Products.ProductKey
+
+relationship bfe6c7f0-cfd3-4b63-b556-daf7871010aa
+	fromColumn: 'Exchange Rates'.Date
+	toColumn: Date.Date

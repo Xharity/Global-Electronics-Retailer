@@ -1,0 +1,85 @@
+table Products
+	lineageTag: 578fe2d4-07f8-49f9-9da8-8f3a1476c137
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 48c8f3ef-ed43-4558-b9cf-acc5b161ce84
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 738854ac-02cc-4d33-9885-0dfc1ba10de7
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 5a6e9ca2-4b59-47fa-8fbe-c17eef793131
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 818578d5-132b-4d11-9ca4-2455a18028e6
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost USD'
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 53f69188-6ed6-43ef-97eb-92e4f06e92cd
+		summarizeBy: none
+		sourceColumn: Unit Cost USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price USD'
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: e6f009e6-b8f7-4bee-9882-53c1958320b5
+		summarizeBy: none
+		sourceColumn: Unit Price USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 288e1764-6575-4e75-a957-bd4119c0abfb
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 2301fe42-34ba-48c8-9d67-02eccaaeb7d9
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Products.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    CleanMoney = Table.TransformColumns(Headers, {{"Unit Cost USD", each Text.Remove(_, {"$", ",", " "})}, {"Unit Price USD", each Text.Remove(_, {"$", ",", " "})}}),
+				    Trimmed = Table.TransformColumns(CleanMoney, {{"Product Name", Text.Trim}, {"Brand", Text.Trim}, {"Subcategory", Text.Trim}, {"Category", Text.Trim}}),
+				    Typed = Table.TransformColumnTypes(Trimmed, {{"ProductKey", Int64.Type}, {"Unit Cost USD", Currency.Type}, {"Unit Price USD", Currency.Type}}, "en-US"),
+				    Kept = Table.SelectColumns(Typed, {"ProductKey", "Product Name", "Brand", "Color", "Unit Cost USD", "Unit Price USD", "Subcategory", "Category"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

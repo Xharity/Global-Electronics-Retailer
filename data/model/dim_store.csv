@@ -1,0 +1,68 @@
+store_key,channel,country,state,square_meters,open_date
+1,Store,Australia,Australian Capital Territory,595,2008-01-01
+2,Store,Australia,Northern Territory,665,2008-01-12
+3,Store,Australia,South Australia,2000,2012-01-07
+4,Store,Australia,Tasmania,2000,2010-01-01
+5,Store,Australia,Victoria,2000,2015-12-09
+6,Store,Australia,Western Australia,2000,2010-01-01
+7,Store,Canada,New Brunswick,1105,2007-05-07
+8,Store,Canada,Newfoundland and Labrador,2105,2014-07-02
+9,Store,Canada,Northwest Territories,1500,2005-03-04
+10,Store,Canada,Nunavut,1210,2015-04-04
+11,Store,Canada,Yukon,1210,2009-06-03
+12,Store,France,Basse-Normandie,350,2012-06-06
+13,Store,France,Corse,245,2013-06-07
+14,Store,France,Franche-Comté,350,2009-12-15
+15,Store,France,La Réunion,400,2015-01-01
+16,Store,France,Limousin,385,2010-06-03
+17,Store,France,Martinique,350,2007-07-08
+18,Store,France,Mayotte,310,2012-08-08
+19,Store,Germany,Berlin,1295,2015-04-04
+20,Store,Germany,Brandenburg,1715,2012-12-15
+21,Store,Germany,Freie Hansestadt Bremen,560,2018-06-03
+22,Store,Germany,Freistaat Thüringen,2000,2008-03-06
+23,Store,Germany,Hamburg,1365,2010-01-01
+24,Store,Germany,Hessen,1855,2012-12-15
+25,Store,Germany,Mecklenburg-Vorpommern,1610,2010-01-01
+26,Store,Germany,Saarland,350,2019-03-05
+27,Store,Germany,Sachsen-Anhalt,2000,2008-08-08
+28,Store,Italy,Caltanissetta,1200,2012-12-15
+29,Store,Italy,Enna,1000,2008-01-01
+30,Store,Italy,Pesaro,2100,2008-01-12
+31,Store,Netherlands,Drenthe,1085,2012-01-07
+32,Store,Netherlands,Flevoland,910,2010-01-01
+33,Store,Netherlands,Friesland,1540,2015-12-09
+34,Store,Netherlands,Groningen,1365,2010-01-01
+35,Store,Netherlands,Zeeland,1225,2007-05-07
+36,Store,United Kingdom,Armagh,1300,2014-07-02
+37,Store,United Kingdom,Ayrshire,2100,2005-03-04
+38,Store,United Kingdom,Belfast,1800,2015-04-04
+39,Store,United Kingdom,Blaenau Gwent,2100,2009-06-03
+40,Store,United Kingdom,Dungannon and South Tyrone,1300,2012-06-06
+41,Store,United Kingdom,Fermanagh,2100,2013-06-07
+42,Store,United Kingdom,North Down,1900,2009-12-15
+43,Store,United States,Alaska,1190,2015-01-01
+44,Store,United States,Arkansas,2000,2010-06-03
+45,Store,United States,Connecticut,2000,2007-07-08
+46,Store,United States,Delaware,1015,2012-08-08
+47,Store,United States,Hawaii,1120,2015-04-04
+48,Store,United States,Idaho,1540,2012-12-15
+49,Store,United States,Iowa,2000,2018-06-03
+50,Store,United States,Kansas,2000,2008-03-06
+51,Store,United States,Maine,1295,2010-01-01
+52,Store,United States,Mississippi,2000,2009-06-03
+53,Store,United States,Montana,1260,2012-06-06
+54,Store,United States,Nebraska,2000,2013-06-07
+55,Store,United States,Nevada,2000,2009-12-15
+56,Store,United States,New Hampshire,1260,2015-01-01
+57,Store,United States,New Mexico,1645,2010-06-03
+58,Store,United States,North Dakota,1330,2007-07-08
+59,Store,United States,Oregon,2000,2012-08-08
+60,Store,United States,Rhode Island,1260,2005-04-04
+61,Store,United States,South Carolina,2000,2012-12-15
+62,Store,United States,South Dakota,1120,2018-06-03
+63,Store,United States,Utah,2000,2008-03-06
+64,Store,United States,Washington DC,1330,2010-01-01
+65,Store,United States,West Virginia,1785,2012-01-01
+66,Store,United States,Wyoming,840,2014-01-01
+0,Online,Online,Online,,2010-01-01

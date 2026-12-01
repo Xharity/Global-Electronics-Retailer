@@ -1,0 +1,119 @@
+table Customers
+	lineageTag: 10f607db-523c-47fa-891d-b0932b24672d
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fc1990ef-8ab3-4b5f-96eb-2c63bde1ad5c
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: e5ad3434-c0d3-45a6-8f7e-f32b0bcacf4b
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f7395cb4-b939-41d6-aca2-f6df4650118f
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: bcf78b76-952b-4a97-8c11-c86d06a502f7
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: bcf7503c-2da3-42d0-aa62-98a1afd018d4
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 01e1a6ed-09ea-4fdb-9c51-08a6eddda24e
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Birthday
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99dbd6ef-0906-4699-96c2-1a1d6ae1f61a
+		summarizeBy: none
+		sourceColumn: Birthday
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a946596-f5f3-4501-826c-411e6636ea79
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band'
+		dataType: string
+		lineageTag: 40df07f6-3d02-4336-8b80-245d5b166056
+		summarizeBy: none
+		sourceColumn: Age Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Count' = CALCULATE ( DISTINCTCOUNT ( Sales[Order Number] ) ) + 0
+		dataType: int64
+		formatString: 0
+		lineageTag: 45584d76-8398-489f-b3de-cad1995b7874
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Band' = SWITCH ( TRUE (), Customers[Order Count] = 0, "No orders", Customers[Order Count] = 1, "One order", Customers[Order Count] = 2, "Two orders", "Three or more" )
+		dataType: string
+		lineageTag: 6eaa57dd-c9cb-493e-ae29-04595541489e
+		summarizeBy: none
+		sortByColumn: 'Order Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Band Order' = MIN ( Customers[Order Count], 3 )
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 60366a7a-87b2-49ef-999f-688c96d7a6b6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Customers.csv"), [Delimiter = ",", Columns = 10, Encoding = 1252, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"CustomerKey", Int64.Type}, {"Birthday", type date}}, "en-US"),
+				    Trimmed = Table.TransformColumns(Typed, {{"City", Text.Trim}, {"State", Text.Trim}, {"Country", Text.Trim}, {"Continent", Text.Trim}}),
+				    Age = Table.AddColumn(Trimmed, "Age", each Number.RoundDown(Duration.Days(#date(2021, 2, 20) - [Birthday]) / 365.25), Int64.Type),
+				    AgeBand = Table.AddColumn(Age, "Age Band", each if [Age] < 35 then "18 to 34" else if [Age] < 50 then "35 to 49" else if [Age] < 65 then "50 to 64" else "65 plus", type text),
+				    Kept = Table.SelectColumns(AgeBand, {"CustomerKey", "Gender", "City", "State", "Country", "Continent", "Birthday", "Age", "Age Band"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,89 @@
+table Date
+	dataCategory: Time
+	lineageTag: 0ac14d58-87e4-4ef9-a574-2cc5b704f330
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: a6b7ad63-c6a5-4ea6-b92f-3d360f4adb32
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bff809d7-b8d7-48ff-913a-1b06ca6636e2
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 75d3040d-1d28-427c-ac8c-742edc0b6cf2
+		summarizeBy: none
+		sourceColumn: Month No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 44745a4c-2755-4c06-b0a5-03a0f3bdaba4
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 687c269c-1d7b-4022-b10d-a52254de8382
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: d9d9d021-bdd4-4ba6-8427-db62debec7d4
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: 'Period Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 96d4c618-aced-4f59-b9c9-0d74c16a2b8a
+		summarizeBy: none
+		sourceColumn: Period Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2016, 1, 1),
+				    EndDate = #date(2021, 12, 31),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(AsTable, {{"Date", type date}}),
+				    Year = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+				    MonthNo = Table.AddColumn(Year, "Month No", each Date.Month([Date]), Int64.Type),
+				    Month = Table.AddColumn(MonthNo, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    MonthStart = Table.AddColumn(Month, "Month Start", each Date.StartOfMonth([Date]), type date),
+				    Period = Table.AddColumn(MonthStart, "Period", each if [Month No] <= 2 then "January and February" else if [Month No] <= 4 then "March and April" else "May to December", type text),
+				    PeriodOrder = Table.AddColumn(Period, "Period Order", each if [Month No] <= 2 then 1 else if [Month No] <= 4 then 2 else 3, Int64.Type)
+				in
+				    PeriodOrder
+
+	annotation PBI_ResultType = Table

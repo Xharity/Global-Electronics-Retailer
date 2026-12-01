@@ -1,0 +1,68 @@
+table Stores
+	lineageTag: 5b113bdf-b5dd-444b-af62-e08d484f8e1e
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9a973020-073c-4d9c-baa3-26962af5838d
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 95f21e13-2632-4c0d-810d-1cd57dcd4a65
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 563fb30f-3969-4fad-a9e6-30ad75d99766
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Square Meters'
+		dataType: int64
+		formatString: #,0
+		lineageTag: fb1e40bf-8d8f-410b-9997-4b55a47698e8
+		summarizeBy: none
+		sourceColumn: Square Meters
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Open Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 574c6371-0cb0-4bbc-a982-e8c58e318768
+		summarizeBy: none
+		sourceColumn: Open Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: dc53e37f-2fd1-4910-8212-8de1f8c09dfb
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Stores.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"StoreKey", Int64.Type}, {"Square Meters", Int64.Type}, {"Open Date", type date}}, "en-US"),
+				    Channel = Table.AddColumn(Typed, "Channel", each if [StoreKey] = 0 then "Online" else "Store", type text),
+				    Renamed = Table.RenameColumns(Channel, {{"Country", "Market"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
